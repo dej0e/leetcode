@@ -10,30 +10,27 @@ class Node:
 
 class Solution:
     def copyRandomList(self, head: "Optional[Node]") -> "Optional[Node]":
-        old_newnode_map = {None: None}
-        curr_old = head
-        curr_new = None
-        new_head = None
-        while curr_old:
-            new_node = Node(x=curr_old.val)
-            curr_old_next = curr_old.next
-            curr_old_random = curr_old.random
-            if curr_old_random in old_newnode_map:
-                new_node.random = old_newnode_map.get(curr_old_random)
-
-            if curr_new:
-                curr_new.next = new_node
-            else:
-                new_head = new_node
-            curr_new = new_node
-            old_newnode_map[curr_old] = new_node
-            curr_old = curr_old.next
-
-        curr_old = head
-        curr_new = new_head
-        while curr_old:
-            curr_new.random = old_newnode_map.get(curr_old.random) 
-            curr_old = curr_old.next
-            curr_new = curr_new.next
-
-        return new_head
+        if not head:
+            return None
+        curr = head
+        while curr:
+            new_node = Node(curr.val, curr.next, None)
+            curr.next = new_node
+            curr = curr.next.next
+        
+        curr = head
+        while curr:
+            if curr.next:
+                if curr.random:
+                    curr.next.random = curr.random.next
+                curr = curr.next.next
+        l1 = head
+        newhead = head.next
+        while l1:
+            l2 = l1.next
+            l1.next = l2.next
+            if l2.next:
+                l2.next = l2.next.next 
+            l1 = l1.next
+        return newhead
+        
