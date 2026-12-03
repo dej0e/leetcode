@@ -24,13 +24,16 @@ class Solution:
                 if curr.random:
                     curr.next.random = curr.random.next
                 curr = curr.next.next
+
         l1 = head
         newhead = head.next
+
         while l1:
             l2 = l1.next
             l1.next = l2.next
             if l2.next:
                 l2.next = l2.next.next 
             l1 = l1.next
+            
         return newhead
         
